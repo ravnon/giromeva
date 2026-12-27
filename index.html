@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="GiroMeva" />
+  <meta name="theme-color" content="#f3f8f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#071c12" media="(prefers-color-scheme: dark)" />
+
+  <title>GiroMeva</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>GiroMeva</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="editStationsBtn" title="Canvia les estacions" aria-label="Canvia les estacions">
+          Edita
+        </button>
+        <button type="button" class="refresh-btn" id="refreshBtn" aria-label="Actualitza la disponibilitat">
+          <span class="refresh-icon" id="refreshIcon" aria-hidden="true">↻</span>
+          <span id="refreshLabel">Actualitza</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Banner -->
+    <div class="status-row">
+      <span class="status-text" id="statusText">Carregant estacions en directe…</span>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner hidden" id="errorBanner" role="alert">
+      <span id="errorText"></span>
+    </div>
+
+    <!-- Saved 2-Station View -->
+    <main class="stations-view hidden" id="stationsView" aria-label="Disponibilitat de les estacions preferides">
+      <div class="station-cards" id="stationCards"></div>
+    </main>
+
+    <!-- Setup / Preset Picker View -->
+    <section class="picker-view hidden" id="pickerView" aria-label="Tria 2 estacions preferides">
+      <div class="picker-header">
+        <h2>Tria les teves 2 estacions</h2>
+        <p>Es guardaran aquí perquè la propera vegada només vegis les bicis i aparcaments d'aquestes dues.</p>
+      </div>
+
+      <input
+        type="search"
+        id="stationSearch"
+        class="search-input"
+        placeholder="Cerca per nom o número…"
+        autocomplete="off"
+      />
+
+      <div class="selected-summary" id="selectedSummary">0 de 2 seleccionades</div>
+
+      <div class="station-list" id="stationList" role="listbox" aria-multiselectable="true"></div>
+
+      <div class="picker-footer">
+        <button type="button" class="secondary-btn hidden" id="cancelPickerBtn">Cancel·la</button>
+        <button type="button" class="primary-btn" id="saveStationsBtn" disabled>
+          Desa les 2 estacions
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

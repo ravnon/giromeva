@@ -1,0 +1,19 @@
+{
+  "name": "GiroMeva",
+  "short_name": "GiroMeva",
+  "description": "Disponibilitat en directe de bicis i aparcaments per a les teves 2 estacions preferides de la Girocleta.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071c12",
+  "theme_color": "#0b6233",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
